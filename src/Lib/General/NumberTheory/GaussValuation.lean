@@ -295,8 +295,8 @@ lemma exists_ellVal_eval_eq_gaussVal (ρ : ℚ≥0) (f : (intQpBar ℓ)[X]) :
     ∃ y : intQpBar ℓ, (ρ : ℝ≥0) ≤ ellVal y.val ∧ ellVal (f.eval y).val = gaussVal ρ f := by
   simpa using exists_forall_ellVal_eval_eq_gaussVal ρ fun _ : Unit ↦ f
 
-/-- The Gauss valuation of `Y - α` is `min(v(α), ρ)`: the coefficients of degrees `0` and `1`
-give `≤`, and all higher coefficients vanish. -/
+/-- For an integral element `α`, the Gauss valuation of radius `ρ` of the linear polynomial
+`Y - α` is `min(v(α), ρ)`, where `v = ellVal`. -/
 lemma gaussVal_X_sub_C (α : intQpBar ℓ) :
     gaussVal ρ (X - C α : (intQpBar ℓ)[X]) = min (ellVal α.val) (ρ : ℝ≥0) := by
   have h_const : (X - C α : (intQpBar ℓ)[X]).coeff 0 = -α := by simp
