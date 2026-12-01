@@ -295,22 +295,24 @@ lemma exists_ellVal_eval_eq_gaussVal (ρ : ℚ≥0) (f : (intQpBar ℓ)[X]) :
     ∃ y : intQpBar ℓ, (ρ : ℝ≥0) ≤ ellVal y.val ∧ ellVal (f.eval y).val = gaussVal ρ f := by
   simpa using exists_forall_ellVal_eval_eq_gaussVal ρ fun _ : Unit ↦ f
 
-/-- The Gauss valuation of `Y - α` is `min(v(α), ρ)`, by inspecting its coefficients. -/
+/-- The Gauss valuation of `Y - α` is `min(v(α), ρ)`: the coefficients of degrees `0` and `1`
+give `≤`, and all higher coefficients vanish. -/
 lemma gaussVal_X_sub_C (α : intQpBar ℓ) :
     gaussVal ρ (X - C α : (intQpBar ℓ)[X]) = min (ellVal α.val) (ρ : ℝ≥0) := by
   have h_const : (X - C α : (intQpBar ℓ)[X]).coeff 0 = -α := by simp
   refine le_antisymm (le_min ?_ ?_) ?_
-  · simpa only [h_const, ellVal_neg, Nat.cast_zero, mul_zero, add_zero] using
+  · rw [← ellVal_neg α, ← h_const]
+    simpa only [Nat.cast_zero, mul_zero, add_zero] using
       gaussVal_le_coeff (ρ := ρ) (X - C α) 0
   · simpa using gaussVal_le_of_isUnit_coeff (ρ := ρ) (g := X - C α) (d := 1) (by simp)
   · unfold gaussVal
     refine le_iInf fun i ↦ ?_
     rcases i with _ | (_ | i)
     · rw [h_const, ellVal_neg]
-      simpa using min_le_left (ellVal α.val) ((ρ : ℝ≥0) : ℝ≥0∞)
+      simp
     · rw [show (X - C α : (intQpBar ℓ)[X]).coeff 1 = 1 by simp,
         ellVal_eq_zero_iff_isUnit.2 isUnit_one]
-      simpa using min_le_right (ellVal α.val) ((ρ : ℝ≥0) : ℝ≥0∞)
+      simp
     · have h_zero : (X - C α : (intQpBar ℓ)[X]).coeff (i + 2) = 0 := by simp [coeff_X]
       simp only [h_zero, show (0 : intQpBar ℓ).val = 0 from rfl, ellVal_zero, top_add, le_top]
 
